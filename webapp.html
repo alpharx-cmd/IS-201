@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <title>Direction Dash</title>
+  <style>
+    :root{color-scheme:dark;--bg:#101827;--panel:#182438;--line:#2c3c54;--text:#f4f7fb;--muted:#a5b2c5;--mint:#65e6c2;--pink:#ff718f;--gold:#ffd278}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 0,#263957 0,transparent 55%),var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text)}
+    .game{width:min(100%,680px);padding:clamp(24px,6vw,48px);background:linear-gradient(145deg,rgba(29,44,66,.97),rgba(19,30,47,.97));border:1px solid #34445b;border-radius:28px;box-shadow:0 28px 90px #050a1380;position:relative;overflow:hidden}.game:before{content:"";position:absolute;width:240px;height:240px;border-radius:50%;background:#65e6c20d;filter:blur(4px);top:-150px;right:-70px;pointer-events:none}
+    .eyebrow{display:flex;align-items:center;gap:9px;color:var(--mint);font-size:.76rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}.spark{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 14px var(--mint)}h1{font-size:clamp(2.35rem,8vw,4rem);letter-spacing:-.065em;line-height:1;margin:16px 0 10px}.intro{margin:0;color:var(--muted);line-height:1.65;max-width:470px}.scorebar{margin:28px 0 25px;padding:15px 18px;border:1px solid var(--line);border-radius:15px;background:#0e1725a8;display:flex;align-items:center;justify-content:space-between;gap:12px}.score-label{color:var(--muted);font-size:.85rem}.score{font-size:1.55rem;font-weight:850;color:var(--gold);font-variant-numeric:tabular-nums}.streak{font-size:.8rem;color:var(--mint);text-align:right}.prompt{font-size:1rem;font-weight:750;margin:0 0 14px}.directions{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.pick{min-height:94px;background:#202f45;border:1px solid #3a4c65;color:var(--text);border-radius:16px;cursor:pointer;transition:transform .16s,border-color .16s,background .16s;display:grid;place-content:center;gap:5px;font:inherit}.pick:hover,.pick:focus-visible{transform:translateY(-3px);border-color:var(--mint);background:#263c52;outline:none;box-shadow:0 0 0 3px #65e6c222}.pick:disabled{cursor:not-allowed;opacity:.58}.arrow{font-size:1.65rem;line-height:1}.label{font-size:.81rem;font-weight:700}.key{font-size:.66rem;color:#8798af}.stage{margin-top:22px;min-height:100px;border:1px solid var(--line);border-radius:16px;padding:17px 19px;background:#111c2b;display:flex;align-items:center;gap:14px}.stage-icon{width:43px;height:43px;flex:0 0 43px;display:grid;place-items:center;background:#24354b;border-radius:13px;font-size:1.25rem}.stage h2{font-size:.94rem;margin:0 0 4px}.stage p{font-size:.84rem;line-height:1.45;color:var(--muted);margin:0}.stage.win{border-color:#4dbf9e66}.stage.over{border-color:#ff718f88;background:#281b2a}.stage.over .stage-icon{background:#542536}.actions{margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:12px}.hint{font-size:.76rem;color:#8190a5}.restart{display:none;border:0;border-radius:10px;padding:11px 16px;background:var(--mint);color:#10221e;font-weight:850;font-size:.83rem;cursor:pointer}.restart:hover{filter:brightness(1.08)}.restart.show{display:inline-block}
+    .timer{display:flex;align-items:center;gap:9px;margin:-3px 0 13px;color:var(--muted);font-size:.8rem}.timer strong{color:var(--gold);font-size:1rem}.timer-track{height:5px;flex:1;background:#2a394e;border-radius:9px;overflow:hidden}.timer-fill{height:100%;width:100%;background:var(--mint);transition:width .1s linear}.timer-fill.urgent{background:var(--pink)}.back-link{display:inline-flex;margin-top:22px;color:var(--mint);font-size:.84rem;font-weight:700;text-decoration:none}.back-link:hover{text-decoration:underline}
+    @media(max-width:500px){body{padding:12px}.game{padding:25px 20px;border-radius:22px}.directions{grid-template-columns:repeat(2,1fr)}.pick{min-height:79px}.actions{align-items:flex-start;flex-direction:column-reverse}.restart.show{align-self:flex-end}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}}
+  </style>
+</head>
+<body>
+  <main class="game" aria-labelledby="title">
+    <div class="eyebrow"><span class="spark"></span> Quick reflex challenge</div>
+    <h1 id="title">Direction Dash</h1>
+    <p class="intro">Pick a direction each round. The computer picks one too. Keep moving while your choices stay different—match once and it’s game over.</p>
+    <section class="scorebar" aria-label="Game score"><div><div class="score-label">Safe rounds</div><div class="score" id="score">00</div><div class="score-label">High score: <strong id="highScore">00</strong></div></div><div class="streak" id="streak">Your run starts now ✨</div></section>
+    <p class="prompt" id="prompt">Choose your direction</p>
+    <div class="timer"><strong id="timeLeft">3</strong><span>seconds</span><div class="timer-track"><div class="timer-fill" id="timerFill"></div></div></div>
+    <div class="directions" id="directions" aria-label="Choose a direction">
+      <button class="pick" data-dir="up" aria-label="Up"><span class="arrow">↑</span><span class="label">Up</span><span class="key">↑</span></button>
+      <button class="pick" data-dir="down" aria-label="Down"><span class="arrow">↓</span><span class="label">Down</span><span class="key">↓</span></button>
+      <button class="pick" data-dir="left" aria-label="Left"><span class="arrow">←</span><span class="label">Left</span><span class="key">←</span></button>
+      <button class="pick" data-dir="right" aria-label="Right"><span class="arrow">→</span><span class="label">Right</span><span class="key">→</span></button>
+    </div>
+    <section class="stage" id="stage" aria-live="polite" aria-atomic="true"><div class="stage-icon" id="stageIcon">🎮</div><div><h2 id="resultTitle">Ready when you are</h2><p id="resultText">Can you outlast the computer? Choose any direction to begin.</p></div></section>
+    <div class="actions"><span class="hint">Tip: use your arrow keys too</span><button class="restart" id="restart">Play again ↻</button></div>
+    <a class="back-link" href="fromscratch.html">← Back to From Scratch</a>
+  </main>
+  <script>
+    (()=>{
+      const dirs=['up','down','left','right'], glyph={up:'↑',down:'↓',left:'←',right:'→'};
+      const buttons=[...document.querySelectorAll('.pick')], scoreEl=document.getElementById('score'), highEl=document.getElementById('highScore'), timeEl=document.getElementById('timeLeft'), fill=document.getElementById('timerFill'), streak=document.getElementById('streak'), stage=document.getElementById('stage'), icon=document.getElementById('stageIcon'), title=document.getElementById('resultTitle'), text=document.getElementById('resultText'), prompt=document.getElementById('prompt'), restart=document.getElementById('restart');
+      let score=0, done=false, busy=false, timer=null, started=0;
+      let high=Number(localStorage.getItem('directionDashHighScore'))||0;
+      highEl.textContent=String(high).padStart(2,'0');
+      function endGame(message){done=true;busy=false;clearInterval(timer);stage.className='stage over';icon.textContent='💥';title.textContent='Game over!';text.textContent=message+' You survived '+score+' '+(score===1?'round':'rounds')+'.';prompt.textContent='The run is over';timeEl.textContent='0';fill.style.width='0%';streak.textContent='So close! Try another run';restart.classList.add('show');buttons.forEach(b=>b.disabled=true)}
+      function startTimer(){clearInterval(timer);started=Date.now();timer=setInterval(()=>{const left=Math.max(0,3000-(Date.now()-started));timeEl.textContent=String(Math.ceil(left/1000));fill.style.width=(left/30)+'%';fill.classList.toggle('urgent',left<=1000);if(left===0)endGame('Time ran out!');},50)}
+      function choose(player){if(done||busy)return;clearInterval(timer);busy=true;buttons.forEach(b=>b.disabled=true);prompt.textContent='Computer is choosing…';title.textContent='Your pick: '+glyph[player]+' '+player;text.textContent='Let’s see what the computer picked…';icon.textContent='🤔';stage.className='stage';
+        setTimeout(()=>{const cpu=dirs[Math.floor(Math.random()*dirs.length)];busy=false;if(player===cpu){endGame('You both picked '+glyph[cpu]+' '+cpu+'.');title.textContent='Game over! You matched.';return}
+          score++;scoreEl.textContent=String(score).padStart(2,'0');if(score>high){high=score;highEl.textContent=String(high).padStart(2,'0');localStorage.setItem('directionDashHighScore',high)}stage.className='stage win';icon.textContent='⚡';title.textContent='Nice move! You’re safe.';text.textContent='You chose '+glyph[player]+' '+player+'; computer chose '+glyph[cpu]+' '+cpu+'. Pick again!';prompt.textContent='Choose your next direction';streak.textContent=score+' rounds survived — keep it going!';buttons.forEach(b=>b.disabled=false);startTimer();
+        },550)}
+      buttons.forEach(b=>b.addEventListener('click',()=>choose(b.dataset.dir)));
+      document.addEventListener('keydown',e=>{const map={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right'};if(map[e.key]){e.preventDefault();choose(map[e.key])}});
+      restart.addEventListener('click',()=>{score=0;done=false;busy=false;scoreEl.textContent='00';streak.textContent='Your run starts now ✨';stage.className='stage';icon.textContent='🎮';title.textContent='Ready when you are';text.textContent='Can you outlast the computer? Choose any direction to begin.';prompt.textContent='Choose your direction';restart.classList.remove('show');buttons.forEach(b=>b.disabled=false);startTimer()});
+      startTimer();
+    })();
+  </script>
+</body>
+</html>
