@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A personal, from-scratch page about aviation.">
+  <meta name="description" content="An informational overview of the Concorde and its place in aviation history.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Aviation | AJ Rex</title>
   <link rel="stylesheet" href="css/fromscratch.css">
 </head>
@@ -34,7 +35,7 @@
         <a class="text-link" href="#details">Jump to the details <span aria-hidden="true">→</span></a>
       </section>
       <figure class="feature-image">
-        <img src="assets/img/concorde_photo.jpg" alt="Illustration of a Concorde">
+        <img src="assets/img/concorde_photo.jpg" alt="Photograph of a Concorde aircraft">
         <figcaption>A flight above the rest</figcaption>
       </figure>
     </div>
@@ -65,8 +66,8 @@
         <p class="eyebrow">Watch</p>
         <h2>See it in Flight</h2>
         <p>Concorde's First Flight: Supersonic Travel (1969) | British Pathé</p>
-        <div class="embed-frame">
-          <iframe width="560" height="315" src="https://www.youtube.com/embed/lsqPsX8k5FE?si=H4bbL4r1pyvQTcRl" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        <div class="embed-frame video-frame">
+          <iframe src="https://www.youtube.com/embed/lsqPsX8k5FE?si=H4bbL4r1pyvQTcRl" title="Concorde's first flight, British Pathé" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
         </div>
       </div>
       <div class="content-card media-card" id="explore">
@@ -74,7 +75,31 @@
         <h2>US Flight Routes Interactive Table</h2>
         <p>Flight Routes by Cynthia Coleman</p>
         <div class="embed-frame tableau-frame">
-          <div class='tableauPlaceholder' id='viz1797573929573' style='position: relative'><noscript><a href='#'><img alt='US Flight Routes ' src='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;W8&#47;W8DP4Y3M8&#47;1_rss.png' style='border: none' /></a></noscript><object class='tableauViz'  style='display:none;'><param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' /> <param name='embed_code_version' value='3' /> <param name='path' value='shared&#47;W8DP4Y3M8' /> <param name='toolbar' value='yes' /><param name='static_image' value='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;W8&#47;W8DP4Y3M8&#47;1.png' /> <param name='animate_transition' value='yes' /><param name='display_static_image' value='yes' /><param name='display_spinner' value='yes' /><param name='display_overlay' value='yes' /><param name='display_count' value='yes' /><param name='language' value='en-US' /></object></div>                <script type='text/javascript'>                    var divElement = document.getElementById('viz1797573929573');                    var vizElement = divElement.getElementsByTagName('object')[0];                    if ( divElement.offsetWidth > 800 ) { vizElement.style.width='1500px';vizElement.style.height='827px';} else if ( divElement.offsetWidth > 500 ) { vizElement.style.width='1500px';vizElement.style.height='827px';} else { vizElement.style.width='100%';vizElement.style.height='727px';}                     var scriptElement = document.createElement('script');                    scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';                    vizElement.parentNode.insertBefore(scriptElement, vizElement);                </script>
+          <div class="tableauPlaceholder" id="viz1797573929573" style="position: relative">
+            <noscript><a href="https://public.tableau.com/">View the interactive chart on Tableau Public</a></noscript>
+            <object class="tableauViz" style="display:none;">
+              <param name="host_url" value="https%3A%2F%2Fpublic.tableau.com%2F">
+              <param name="embed_code_version" value="3">
+              <param name="path" value="shared%2FW8DP4Y3M8">
+              <param name="toolbar" value="yes">
+              <param name="static_image" value="https://public.tableau.com/static/images/W8/W8DP4Y3M8/1.png">
+              <param name="animate_transition" value="yes">
+              <param name="display_static_image" value="yes">
+              <param name="display_spinner" value="yes">
+              <param name="display_overlay" value="yes">
+              <param name="display_count" value="yes">
+              <param name="language" value="en-US">
+            </object>
+          </div>
+          <script>
+            const tableauContainer = document.getElementById('viz1797573929573');
+            const tableauViz = tableauContainer.querySelector('object');
+            tableauViz.style.width = '100%';
+            tableauViz.style.height = window.innerWidth > 760 ? '650px' : '520px';
+            const tableauScript = document.createElement('script');
+            tableauScript.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+            tableauViz.parentNode.insertBefore(tableauScript, tableauViz);
+          </script>
         </div>
       </div>
     </section>
